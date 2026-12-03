@@ -45,6 +45,7 @@ function AnswerText({ content }: { content: string }) {
 }
 
 export default function Home() {
+  const isStaticSite = import.meta.env.VITE_STATIC_SITE === "true";
   const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -52,6 +53,7 @@ export default function Home() {
   const bottomRef = useRef<HTMLDivElement>(null);
 
   async function send(text = draft) {
+    if (isStaticSite) return;
     const question = text.trim();
     if (!question || busy) return;
     setDraft("");
@@ -91,7 +93,7 @@ export default function Home() {
       </div>
       {messages.length === 0 ? <div className="conversation-start">
         <div className="assistant-greeting"><span className="assistant-avatar"><Sparkles size={16} /></span><div><strong>Namaskaram. നമസ്കാരം.</strong><p>I’m your Chembra local guide. What can I help you find?</p></div></div>
-        <div className="prompt-list">{prompts.map(({ icon: Icon, text }) => <button key={text} className="prompt-card" onClick={() => void send(text)}><Icon size={17} /><span>{text}</span><ArrowDownLeft size={15} className="prompt-arrow" /></button>)}</div>
+        <div className="prompt-list">{prompts.map(({ icon: Icon, text }) => <button key={text} className="prompt-card" onClick={() => void send(text)} disabled={isStaticSite}><Icon size={17} /><span>{text}</span><ArrowDownLeft size={15} className="prompt-arrow" /></button>)}</div>
       </div> : <div className="chat-thread" aria-live="polite">
         {messages.map((message, index) => <div key={`${index}-${message.role}`} className={`message ${message.role}`}>
           {message.role === "assistant" && <span className="assistant-avatar small"><Sparkles size={14} /></span>}
@@ -102,10 +104,10 @@ export default function Home() {
       </div>}
       {error && <div className="error-box" role="alert"><span>{error}</span><button onClick={() => void send(draft)}>Retry</button></div>}
       <form className="composer" onSubmit={submit}>
-        <textarea value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); void send(); } }} placeholder="Ask anything about Chembra…" aria-label="Ask a question about Chembra" maxLength={1000} rows={2} disabled={busy} />
-        <div className="composer-bottom"><span>English or മലയാളം <span className="composer-dot">·</span> Shift + Enter for a new line</span><button className="send-button" type="submit" disabled={busy || !draft.trim()} aria-label="Send question"><ArrowUp size={17} /></button></div>
+        <textarea value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); void send(); } }} placeholder={isStaticSite ? "AI chat is unavailable on this static site" : "Ask anything about Chembra…"} aria-label="Ask a question about Chembra" maxLength={1000} rows={2} disabled={busy || isStaticSite} />
+        <div className="composer-bottom"><span>English or മലയാളം <span className="composer-dot">·</span> Shift + Enter for a new line</span><button className="send-button" type="submit" disabled={busy || isStaticSite || !draft.trim()} aria-label="Send question"><ArrowUp size={17} /></button></div>
       </form>
-      <div className="privacy-note">Answers can be wrong. Check important details with the linked source.</div>
+      <div className="privacy-note">{isStaticSite ? "AI chat needs a server and isn’t available on this GitHub Pages version." : "Answers can be wrong. Check important details with the linked source."}</div>
       <div className="sources-section"><div className="section-kicker">LOCAL SOURCES</div><div className="sources-list">{sources.map((source) => <a key={source.title} href={source.href} target="_blank" rel="noreferrer" className="source-row"><span><strong>{source.title}</strong><small>{source.detail}</small></span><ExternalLink size={14} /></a>)}</div></div>
       <div className="page-shortcut"><span>Looking for the map or civic help?</span><Link href="/map">Open the live map <ArrowDownLeft size={14} /></Link><Link href="/services">View public services <ArrowDownLeft size={14} /></Link></div>
     </section>
