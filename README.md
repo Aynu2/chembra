@@ -7,7 +7,7 @@ React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user t
 - `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new schema changes. Generating SQL does not require `DATABASE_URL`; applying migrations does.
 - `pnpm check` / `pnpm test`: types and application tests.
 
-GitHub Pages publishes a static frontend from `main`. The map and public-service pages work there; AI chat requires the Express backend and is disabled in the Pages build.
+Vercel serves the static frontend and AI chat endpoint as a serverless function. Configure `MANUS_API_URL` and `MANUS_API_KEY` in the Vercel project environment variables; never commit them to GitHub. GitHub Pages remains a static-only fallback with AI chat disabled.
 
 Netlify also deploys the static frontend. `netlify.toml` runs `pnpm run build:static`, publishes `dist/public`, and supports direct links to `/map` and `/services`. AI chat is disabled on this deploy because it does not run the Express backend.
 
