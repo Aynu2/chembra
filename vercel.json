@@ -1,0 +1,8 @@
+{
+  "buildCommand": "pnpm build:static",
+  "outputDirectory": "dist/public",
+  "rewrites": [
+    { "source": "/map", "destination": "/" },
+    { "source": "/services", "destination": "/" }
+  ]
+}
