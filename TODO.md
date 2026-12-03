@@ -1,0 +1,7 @@
+# To-do
+
+- [x] **Open on a focused AI assistant page.** The Chembra assistant is the default route, answers in English or Malayalam, uses known local facts and linked sources, admits when details cannot be verified, and avoids inventing business hours, schedules, prices, live disruptions or procedures. It shows loading and retry states and limits oversized or rapid requests.
+- [x] **Give the map and public services distinct pages.** The main navigation links to `/map` and `/services`; each opens its own page rather than showing all content in the assistant view. On narrow screens, the same pages remain available in a dedicated navigation bar.
+- [x] **Show an interactive Chembra map with optional location sharing.** The map page starts at the approximate Chembra locality centre, credits OpenStreetMap, and offers an external map link. It only asks to use a visitor’s location after an explicit click; the visitor can return the map to Chembra.
+- [x] **Keep civic information source-backed.** The services page shows the municipality’s published telephone, email, K-SMART portal, and official listing; it distinguishes the secondary-directory PIN reported for Chembra from the official listing’s office PIN and flags address-level postal uncertainty.
+- [x] **Keep every page readable and responsive.** The English/Malayalam-ready assistant, source links, navigation, map controls and public-service contact actions adapt to desktop and phone layouts.
