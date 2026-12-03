@@ -1,0 +1,11 @@
+[build]
+  command = "pnpm run build:static"
+  publish = "dist/public"
+
+[build.environment]
+  VITE_STATIC_SITE = "true"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
